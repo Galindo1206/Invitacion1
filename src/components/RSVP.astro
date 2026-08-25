@@ -1,0 +1,98 @@
+---
+interface Props {
+  deadline: string;
+  maxGuests: number;
+}
+
+const { deadline, maxGuests } = Astro.props;
+---
+
+<section class="bg-stone-900 px-6 py-20 text-white">
+  <div class="mx-auto max-w-xl">
+    <div class="text-center">
+      <p class="text-sm uppercase tracking-[0.3em] text-rose-300">
+        Confirmación
+      </p>
+
+      <h2 class="mt-4 font-serif text-4xl md:text-5xl">¿Nos acompañas?</h2>
+
+      <p class="mt-5 leading-7 text-stone-300">
+        {deadline}
+      </p>
+    </div>
+
+    <form class="mt-12 space-y-6">
+      <div>
+        <label for="guest-name" class="mb-2 block text-sm">
+          Nombre completo
+        </label>
+
+        <input
+          id="guest-name"
+          name="guestName"
+          type="text"
+          required
+          autocomplete="name"
+          class="w-full rounded-xl border border-stone-600 bg-stone-800 px-4 py-3 outline-none transition focus:border-rose-300"
+        />
+      </div>
+
+      <fieldset>
+        <legend class="mb-3 text-sm">¿Asistirás?</legend>
+
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2">
+            <input type="radio" name="attendance" value="yes" required />
+            Sí, asistiré
+          </label>
+
+          <label class="flex items-center gap-2">
+            <input type="radio" name="attendance" value="no" />
+            No podré asistir
+          </label>
+        </div>
+      </fieldset>
+
+      <div>
+        <label for="guest-count" class="mb-2 block text-sm">
+          Número de asistentes
+        </label>
+
+        <input
+          id="guest-count"
+          name="guestCount"
+          type="number"
+          min="1"
+          max={maxGuests}
+          value="1"
+          required
+          class="w-full rounded-xl border border-stone-600 bg-stone-800 px-4 py-3 outline-none transition focus:border-rose-300"
+        />
+      </div>
+
+      <div>
+        <label for="guest-message" class="mb-2 block text-sm">
+          Mensaje para los novios
+        </label>
+
+        <textarea
+          id="guest-message"
+          name="message"
+          rows="4"
+          class="w-full resize-none rounded-xl border border-stone-600 bg-stone-800 px-4 py-3 outline-none transition focus:border-rose-300"
+        ></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="w-full rounded-full bg-rose-600 px-6 py-4 font-medium transition hover:bg-rose-500"
+      >
+        Confirmar asistencia
+      </button>
+    </form>
+
+    <p class="mt-5 text-center text-xs text-stone-400">
+      El formulario se conectará próximamente con Supabase.
+    </p>
+  </div>
+</section>

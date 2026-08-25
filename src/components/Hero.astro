@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  partnerOne: string;
+  partnerTwo: string;
+  displayDate: string;
+  city: string;
+  message: string;
+}
+
+const { title, partnerOne, partnerTwo, displayDate, city, message } =
+  Astro.props;
+---
+
+<section
+  class="flex min-h-screen items-center justify-center px-6 py-16 text-center"
+>
+  <div class="mx-auto max-w-2xl">
+    <p class="text-sm uppercase tracking-[0.35em] text-rose-700">
+      {title}
+    </p>
+
+    <h1 class="mt-6 font-serif text-6xl text-stone-800 md:text-8xl">
+      {partnerOne}
+
+      <span class="block py-2 text-4xl italic text-rose-600"> & </span>
+
+      {partnerTwo}
+    </h1>
+
+    <div class="mx-auto my-8 h-px w-20 bg-rose-300"></div>
+
+    <p class="text-xl text-stone-700">
+      {displayDate}
+    </p>
+
+    <p class="mt-2 text-sm uppercase tracking-[0.2em] text-stone-500">
+      {city}
+    </p>
+
+    <p class="mx-auto mt-8 max-w-lg leading-7 text-stone-600">
+      {message}
+    </p>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+interface Props {
+  targetDate: string;
+}
+
+const { targetDate } = Astro.props;
+---
+
+<section
+  data-countdown
+  data-target-date={targetDate}
+  class="bg-rose-100 px-6 py-16 text-center"
+>
+  <p class="text-sm uppercase tracking-[0.3em] text-rose-700">
+    Falta poco para nuestro gran día
+  </p>
+
+  <div class="mx-auto mt-10 grid max-w-xl grid-cols-4 gap-3">
+    <div>
+      <p data-days class="text-4xl font-serif text-stone-800">0</p>
+      <span class="text-xs uppercase text-stone-500">Días</span>
+    </div>
+
+    <div>
+      <p data-hours class="text-4xl font-serif text-stone-800">0</p>
+      <span class="text-xs uppercase text-stone-500">Horas</span>
+    </div>
+
+    <div>
+      <p data-minutes class="text-4xl font-serif text-stone-800">0</p>
+      <span class="text-xs uppercase text-stone-500">Minutos</span>
+    </div>
+
+    <div>
+      <p data-seconds class="text-4xl font-serif text-stone-800">0</p>
+      <span class="text-xs uppercase text-stone-500">Segundos</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const countdown = document.querySelector<HTMLElement>("[data-countdown]");
+
+  if (countdown) {
+    const targetDate = new Date(countdown.dataset.targetDate ?? "").getTime();
+
+    const daysElement = countdown.querySelector<HTMLElement>("[data-days]");
+
+    const hoursElement = countdown.querySelector<HTMLElement>("[data-hours]");
+
+    const minutesElement =
+      countdown.querySelector<HTMLElement>("[data-minutes]");
+
+    const secondsElement =
+      countdown.querySelector<HTMLElement>("[data-seconds]");
+
+    const updateCountdown = () => {
+      const difference = Math.max(targetDate - Date.now(), 0);
+
+      const days = Math.floor(difference / 86_400_000);
+      const hours = Math.floor((difference / 3_600_000) % 24);
+      const minutes = Math.floor((difference / 60_000) % 60);
+      const seconds = Math.floor((difference / 1_000) % 60);
+
+      if (daysElement) daysElement.textContent = String(days);
+      if (hoursElement) hoursElement.textContent = String(hours);
+      if (minutesElement) minutesElement.textContent = String(minutes);
+      if (secondsElement) secondsElement.textContent = String(seconds);
+    };
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  }
+</script>

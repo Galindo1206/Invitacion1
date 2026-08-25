@@ -1,17 +1,37 @@
 ---
+import InvitationLayout from "../layouts/InvitationLayout.astro";
+import Hero from "../components/Hero.astro";
+import { wedding } from "../data/wedding";
+import Countdown from "../components/Countdown.astro";
+import LoveStory from "../components/LoveStory.astro";
+import EventDetails from "../components/EventDetails.astro";
+import DressCode from "../components/DressCode.astro";
+import Gallery from "../components/Gallery.astro";
+import RSVP from "../components/RSVP.astro";
 
+const pageTitle = `${wedding.couple.partnerOne} & ${wedding.couple.partnerTwo}`;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<InvitationLayout title={pageTitle} description={wedding.message}>
+  <Hero
+    title={wedding.event.title}
+    partnerOne={wedding.couple.partnerOne}
+    partnerTwo={wedding.couple.partnerTwo}
+    displayDate={wedding.event.displayDate}
+    city={wedding.event.city}
+    message={wedding.message}
+  />
+  <Countdown targetDate={wedding.event.date} />
+  <LoveStory moments={wedding.story} />
+  <Gallery images={wedding.gallery} />
+  <EventDetails
+    ceremony={wedding.event.ceremony}
+    reception={wedding.event.reception}
+  />
+  <DressCode
+    title={wedding.dressCode.title}
+    description={wedding.dressCode.description}
+    colors={wedding.dressCode.colors}
+  />
+  <RSVP deadline={wedding.rsvp.deadline} maxGuests={wedding.rsvp.maxGuests} />
+</InvitationLayout>

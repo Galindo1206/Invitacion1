@@ -1,0 +1,46 @@
+---
+interface GalleryImage {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+}
+
+const { images } = Astro.props;
+---
+
+<section class="bg-[#fdfaf6] px-6 py-20">
+  <div class="mx-auto max-w-6xl">
+    <div class="text-center">
+      <p class="text-sm uppercase tracking-[0.3em] text-rose-700">
+        Nuestros recuerdos
+      </p>
+
+      <h2 class="mt-4 font-serif text-4xl text-stone-800 md:text-5xl">
+        Momentos juntos
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        images.map((image, index) => (
+          <figure
+            class:list={[
+              "overflow-hidden rounded-3xl bg-rose-100",
+              index === 1 ? "md:-translate-y-6" : "",
+            ]}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              loading="lazy"
+              class="h-96 w-full object-cover transition duration-500 hover:scale-105"
+            />
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
